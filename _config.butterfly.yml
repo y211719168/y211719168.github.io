@@ -608,7 +608,7 @@ facebook_comments:
 # Twikoo
 # https://github.com/imaegoo/twikoo
 twikoo:
-  envId: https://blogscomment.netlify.app/.netlify/functions/twikoo
+  envId: https://ye1f-twikoo.y211719168.workers.dev
   #region:
   # Use Twikoo visitor count as the page view count
   visitor: true
@@ -1099,7 +1099,7 @@ CDN:
     # snackbar:
     # snackbar_css:
     # translate:
-    # twikoo:
+    twikoo: https://cdn.jsdelivr.net/npm/twikoo@2.0.22/dist/twikoo.min.js
     # typed:
     # utils:
     # valine:
