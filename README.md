@@ -34,4 +34,8 @@ Twikoo 2.0.22 运行在 Cloudflare Workers，评论保存在 D1。日常写作�
 
 首页和归档页使用 `source/img/` 下的 WebP 图片。构建时 `scripts/local-assets.js` 从 npm 依赖中复制当前使用的脚本、样式和字体到 `public/pluginsSrc/`。启用新的主题功能时，请核对构建产物中的资源路径。访问量统计仍由不蒜子异步提供。
 
-计划使用 `ye1f.xin` 作为博客入口，`admin.ye1f.xin` 用于写作台，`comment.ye1f.xin` 用于评论。域名解析和证书生效后再切换站点链接、订阅及评论配置。切换前保留原有入口。
+[博客主域名](https://ye1f.xin/) 使用 Cloudflare Worker `ye1f-blog`，从公开的 GitHub Pages 读取内容。GitHub Pages 保留原网址，不要将其重定向到新域名，以免循环。新域名上的文章链接、订阅和评论地址由 `edge/worker.mjs` 改写。只有修改该文件才需要另行部署 Worker。博客照常推送到 main 即可。
+
+- 页面在 Cloudflare 缓存 2 分钟，静态文件缓存 1 天。更新同名图片或脚本时请更换文件名或更新查询参数 `v`。首页预加载封面，宽度不超过 768 像素时页头和页脚共用 `header-small.webp`。
+- [写作台](https://admin.ye1f.xin/) 和 [评论接口](https://comment.ye1f.xin/) 单独绑定原有 Worker，不经过博客缓存。两个服务的原地址仍有效。
+- 绑定由 Cloudflare 管理。DNS 和证书生效前可使用本页顶部的 GitHub Pages 地址。发生访问异常时先检查三个 Worker 的自定义域名状态。

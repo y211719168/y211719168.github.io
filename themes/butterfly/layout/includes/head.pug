@@ -37,6 +37,16 @@ include ./head/structured_data.pug
 !=favicon_tag(theme.favicon || config.favicon)
 link(rel="canonical" href=urlNoIndex(null,config.pretty_urls.trailing_index,config.pretty_urls.trailing_html))
 
+if globalPageType === 'home' && !theme.disable_top_img && page.top_img !== false && theme.index_img === '/img/header.webp'
+  link(rel='preload' as='image' fetchpriority='high' href='/img/header-small.webp' media='(max-width: 768px)')
+  link(rel='preload' as='image' fetchpriority='high' href=theme.index_img media='not all and (max-width: 768px)')
+style.
+  @media (max-width: 768px) {
+    #page-header[style*="/img/header.webp"], #footer[style*="/img/header.webp"] {
+      background-image: url(/img/header-small.webp) !important;
+    }
+  }
+
 //- 預解析
 !=partial('includes/head/preconnect', {}, {cache: true})
 

@@ -120,6 +120,6 @@ feed:
   content_limit: 140  # 设置Feed中文章内容的长度限制，仅当content为false时有效
   content_limit_delim: ' '  # 设置内容长度限制的分割符，默认为空格
   order_by: -date  # 设置Feed中文章的排序方式，默认按日期倒序
-  icon: icon.png  # 设置Feed的图标，默认使用_config.yml中指定的电子邮件的gravatar
+  icon: img/avatar.webp  # 设置Feed的图标，默认使用_config.yml中指定的电子邮件的gravatar
   autodiscovery: true  # 是否启用Feed的自动发现功能，true为启用，false为禁用
   template:  # 设置自定义Feed模板的路径，可以指定一个或多个模板
