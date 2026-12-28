@@ -1,6 +1,6 @@
 # 妖居小憇
 
-[博客首页](https://y211719168.github.io/) · [订阅文章](https://y211719168.github.io/atom.xml)
+[博客首页](https://ye1f.xin/) · [订阅文章](https://ye1f.xin/atom.xml) · [备用入口](https://y211719168.github.io/)
 
 本站使用 Hexo 7.3.0 和 Butterfly 5.3.5。在项目根目录打开终端。首次从 GitHub 下载源码后，运行 `npm ci` 安装依赖。
 
@@ -38,4 +38,4 @@ Twikoo 2.0.22 运行在 Cloudflare Workers，评论保存在 D1。日常写作�
 
 - 页面在 Cloudflare 缓存 2 分钟，静态文件缓存 1 天。更新同名图片或脚本时请更换文件名或更新查询参数 `v`。首页预加载封面，宽度不超过 768 像素时页头和页脚共用 `header-small.webp`。
 - [写作台](https://admin.ye1f.xin/) 和 [评论接口](https://comment.ye1f.xin/) 单独绑定原有 Worker，不经过博客缓存。两个服务的原地址仍有效。
-- 绑定由 Cloudflare 管理。DNS 和证书生效前可使用本页顶部的 GitHub Pages 地址。发生访问异常时先检查三个 Worker 的自定义域名状态。
+- 绑定由 Cloudflare 管理。发生访问异常时可先使用 GitHub Pages 备用入口，再检查三个 Worker 的自定义域名状态。
