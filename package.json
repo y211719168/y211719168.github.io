@@ -12,7 +12,11 @@
     "version": "7.3.0"
   },
   "dependencies": {
+    "@egjs/infinitegrid": "4.12.0",
+    "@fancyapps/ui": "5.0.36",
+    "@fortawesome/fontawesome-free": "6.7.2",
     "@renbaoshuo/markdown-it-katex": "^2.0.2",
+    "butterfly-extsrc": "1.1.4",
     "hexo": "^7.3.0",
     "hexo-generator-archive": "^2.0.0",
     "hexo-generator-category": "^2.0.0",
@@ -27,6 +31,8 @@
     "hexo-server": "^3.0.0",
     "hexo-theme-fluid": "^1.9.8",
     "hexo-theme-landscape": "^1.0.0",
-    "katex": "^0.16.21"
+    "katex": "^0.16.21",
+    "twikoo": "2.0.22",
+    "typed.js": "2.1.0"
   }
 }

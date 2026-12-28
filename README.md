@@ -28,4 +28,10 @@ git push origin main
 
 ## 评论
 
-Twikoo 2.0.22 运行在 Cloudflare Workers，评论保存在 D1。日常写作无需重新部署评论服务。升级时请同步更新 `_config.butterfly.yml` 中的 `CDN.option.twikoo` 和服务端版本。服务地址由 `twikoo.envId` 指定。
+Twikoo 2.0.22 运行在 Cloudflare Workers，评论保存在 D1。日常写作无需重新部署评论服务。升级时请同步更新 npm 依赖 `twikoo`、`_config.butterfly.yml` 中的 `CDN.option.twikoo` 和服务端版本。服务地址由 `twikoo.envId` 指定。
+
+## 加载速度与域名
+
+首页和归档页使用 `source/img/` 下的 WebP 图片。构建时 `scripts/local-assets.js` 从 npm 依赖中复制当前使用的脚本、样式和字体到 `public/pluginsSrc/`。启用新的主题功能时，请核对构建产物中的资源路径。访问量统计仍由不蒜子异步提供。
+
+计划使用 `ye1f.xin` 作为博客入口，`admin.ye1f.xin` 用于写作台，`comment.ye1f.xin` 用于评论。域名解析和证书生效后再切换站点链接、订阅及评论配置。切换前保留原有入口。
