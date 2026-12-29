@@ -12,6 +12,12 @@
 
 Git 默认忽略 `source/_drafts/`，请单独备份。只在准备公开时将图片放入 `source/img/`，这里的图片会随网站发布。
 
+## 首页毛玻璃
+
+首页文章列表和侧栏使用[毛玻璃样式](themes/butterfly/layout/includes/head/home-glass.css)。浅色和深色卡片的底色不透明度均为 40%，背景模糊 18px，描边宽 2px。调整 `--glass-opacity` 可改变底色不透明度，`--glass-edge` 控制描边颜色。样式仅在首页内嵌，保留原有背景、首页封面和文章详情页。
+
+首页不加载背景粒子和连线，其他页面仍使用主题的 `canvas_nest` 配置。
+
 ## 发布到 GitHub Pages
 
 在 `main` 分支运行以下命令，把文件名换成实际文章名。如有新图片，请单独添加要公开的文件。提交前检查暂存列表。

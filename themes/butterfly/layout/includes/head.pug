@@ -66,6 +66,9 @@ if (theme.pwa && theme.pwa.enable)
 //- main css
 link(rel='stylesheet', href=url_for(theme.asset.main_css))
 link(rel='stylesheet', href=url_for(theme.asset.fontawesome))
+if globalPageType === 'home'
+  style
+    include ./head/home-glass.css
 
 if (theme.snackbar && theme.snackbar.enable)
   link(rel='stylesheet', href=url_for(theme.asset.snackbar_css) media="print" onload="this.media='all'")
