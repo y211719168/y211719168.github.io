@@ -14,7 +14,7 @@ export default {
     // Forward only the public path and asset version. Never forward cookies or credentials.
     const target = new URL(origin)
     target.pathname = url.pathname
-    const asset = /\.(?:css|js|woff2?|ttf|svg|webp|ico|png|gif|jpe?g)$/i.test(url.pathname)
+    const asset = /\.(?:css|js|woff2?|ttf|svg|avif|webp|ico|png|gif|jpe?g)$/i.test(url.pathname)
     if (asset && url.searchParams.has('v')) target.searchParams.set('v', url.searchParams.get('v'))
     const ttl = asset ? 86400 : 120
     const upstream = await fetch(target, {

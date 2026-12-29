@@ -111,7 +111,7 @@
             callback()
             observerItem.disconnect()
           }
-        }, { threshold: [0] })
+        }, { rootMargin: '0px 0px 500px 0px' })
         observerItem.observe(dom)
       } else {
         callback()

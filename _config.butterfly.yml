@@ -1074,7 +1074,7 @@ CDN:
     # fancybox:
     # fancybox_css:
     # fireworks:
-    # fontawesome:
+    fontawesome: /pluginsSrc/@fortawesome/fontawesome-free/css/blog.min.css
     # gitalk:
     # gitalk_css:
     # giscus:
@@ -1101,7 +1101,7 @@ CDN:
     # translate:
     twikoo: /pluginsSrc/twikoo/dist/twikoo.min.js?v=2.0.22
     # typed:
-    # utils:
+    utils: /js/utils.js?v=2
     # valine:
     # waline_css:
     # waline_js:

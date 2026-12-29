@@ -32,6 +32,7 @@
     "hexo-theme-fluid": "^1.9.8",
     "hexo-theme-landscape": "^1.0.0",
     "katex": "^0.16.21",
+    "subset-font": "2.10.0",
     "twikoo": "2.0.22",
     "typed.js": "2.1.0"
   }

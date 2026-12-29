@@ -32,10 +32,12 @@ Twikoo 2.0.22 运行在 Cloudflare Workers，评论保存在 D1。日常写作�
 
 ## 加载速度与域名
 
-首页和归档页使用 `source/img/` 下的 WebP 图片。构建时 `scripts/local-assets.js` 从 npm 依赖中复制当前使用的脚本、样式和字体到 `public/pluginsSrc/`。启用新的主题功能时，请核对构建产物中的资源路径。访问量统计仍由不蒜子异步提供。
+构建时 `scripts/local-assets.js` 从 npm 依赖中复制脚本、样式和字体到 `public/pluginsSrc/`。常用图标字体精简后嵌入 `blog.min.css`，其他图标可回退到全量字体。新增常用图标时可补充 `iconCSS` 中的名称。访问量统计仍由不蒜子异步提供。
 
 [博客主域名](https://ye1f.xin/) 使用 Cloudflare Worker `ye1f-blog`，从公开的 GitHub Pages 读取内容。GitHub Pages 保留原网址，不要将其重定向到新域名，以免循环。新域名上的文章链接、订阅和评论地址由 `edge/worker.mjs` 改写。只有修改该文件才需要另行部署 Worker。博客照常推送到 main 即可。
 
-- 页面在 Cloudflare 缓存 2 分钟，静态文件缓存 1 天。更新同名图片或脚本时请更换文件名或更新查询参数 `v`。首页预加载封面，宽度不超过 768 像素时页头和页脚共用 `header-small.webp`。
+- 页面在 Cloudflare 缓存 2 分钟，静态文件缓存 1 天。更新同名图片或脚本时请更换文件名或更新查询参数 `v`。
+- 首页预加载 AVIF 封面，旧浏览器回退到 WebP。更换封面时同步更新 `source/img/` 中的 `header` 和 `header-small` 两种尺寸、两种格式。宽度不超过 768 像素时使用小图。
+- 启用评论的文章会提前连接评论服务。距评论区约 500 像素时开始加载 Twikoo。
 - [写作台](https://admin.ye1f.xin/) 和 [评论接口](https://comment.ye1f.xin/) 单独绑定原有 Worker，不经过博客缓存。两个服务的原地址仍有效。
 - 绑定由 Cloudflare 管理。发生访问异常时可先使用 GitHub Pages 备用入口，再检查三个 Worker 的自定义域名状态。
