@@ -18,6 +18,8 @@ Git 默认忽略 `source/_drafts/`，请单独备份。只在准备公开时将�
 
 友链与「亲友」页共用 [link.yml](source/_data/link.yml)。[站点消息](themes/butterfly/layout/index.pug) 的简介使用站名、作者和个人签名。邮件和 RSS 地址来自 `_config.butterfly.yml` 的 `social`。最后更新显示网站构建时间，访问统计由不蒜子提供。
 
+书页内的链接只对颜色做过渡。调整 [翻页样式](themes/butterfly/source/reading/book.css) 后，检查翻回目录的第一帧，确认友链、头像和订阅入口已经随旧页隐藏，无法点击。
+
 首页通过 `index_generator.per_page: 0` 在同一目录内滚动，归档分页独立。目录、订阅和翻篇链接由 Hexo 生成。仅将正式文章放入 `source/_posts/`，本地试读文件保留在仓库之外。
 
 文章标题和日期放在横幅左下角，点击可查看完整封面。默认封面的缩略图是 `source/img/cover.webp`，原图是 `source/img/cover-full.png`。新文章可在文首设置 `cover`。正文的二级标题（`##`）会出现在本篇目录中。拖动进度条跳转，点 Aa 设置字号、行距和纸张。阅读位置与偏好保存在当前浏览器。
