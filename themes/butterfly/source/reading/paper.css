@@ -111,6 +111,7 @@ body:not(.read-mode) #content-inner.folio #post #article-container {
 body:not(.read-mode) #content-inner.folio #post #article-container > p {
   margin:0 0 .7em;text-indent:2em;
 }
+body.read-mode #post #article-container > p {text-indent:2em}
 body:not(.read-mode) #content-inner.folio #post #article-container h2 {
   margin:1.95em 0 1em;
   padding:0;
