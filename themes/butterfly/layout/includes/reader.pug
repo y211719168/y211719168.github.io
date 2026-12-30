@@ -1,0 +1,29 @@
+.phone-tools
+  button#open-chapters(aria-label='本篇目录')
+    i.fas.fa-list
+  button.open-settings(aria-label='阅读设置') Aa
+dialog#chapters(aria-label='本篇目录')
+  button.close(aria-label='关闭') ×
+  include chapters.pug
+dialog#preferences(aria-labelledby='preset-title')
+  button.close(aria-label='关闭') ×
+  h2#preset-title 阅读设置
+  each label, key in {size:'字号', leading:'行距'}
+    .setting
+      span= label
+      button(data-key=key data-step='-1' aria-label='减小' + label) −
+      output(id=key)
+      button(data-key=key data-step='1' aria-label='增大' + label) ＋
+  .swatches
+    each label, key in {default:'原色', white:'素白', green:'淡绿', night:'夜读'}
+      button(data-stock=key)= label
+  .actions
+    button#reset-prefs 恢复默认
+    button.close.done 完成
+#resume(hidden)
+  span(role='status')
+  button 从头读
+if coverSrc
+  dialog#full-cover(aria-label='完整封面')
+    img(src=coverSrc alt='文章封面原图')
+    button(type='button' aria-label='关闭原图' autofocus) ×

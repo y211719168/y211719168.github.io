@@ -26,10 +26,15 @@ if !theme.disable_top_img && page.top_img !== false
     - bg_img = getBgPath(top_img)
     - headerClassName = globalPageType === 'home' ? 'full_page' : globalPageType === 'post' ? 'post-bg' : 'not-home-page'
 
-header#page-header(class=`${headerClassName + isFixedClass}` style=bg_img)
+- var coverSrc = folio && bg_img.startsWith('background-image:') ? url_for(top_img === '/img/cover.webp' ? '/img/cover-full.png' : top_img) : ''
+header#page-header(class=`${headerClassName + isFixedClass}` style=coverSrc ? '' : bg_img)
   include ./nav.pug
   if top_img !== false
     if globalPageType === 'post'
+      if coverSrc
+        button.show-cover(type='button' aria-label='查看完整封面' aria-haspopup='dialog' title='查看完整封面')
+          img.post-art(src=coverSrc alt='' fetchpriority='high')
+          i.fas.fa-expand(aria-hidden='true')
       include ./post-info.pug
     else if globalPageType === 'home'
       #site-info

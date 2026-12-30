@@ -1,0 +1,356 @@
+[data-theme=light] #web_bg::after {
+  background:linear-gradient(149deg,#e1c8b4b3,#eed7b8d1 53%,#fff4deb3);
+}
+[data-theme=dark] #web_bg::after {
+  content:"";position:absolute;inset:0;background:#24191070;
+}
+#content-inner #recent-posts {scroll-margin-top:70px}
+#content-inner.folio {animation:none;overflow-anchor:none}
+#page-header.post-bg::before {background:#25191378}
+body:has(.folio) #page-header.nav-fixed #nav {position:absolute;top:0}
+body:not(.read-mode) #content-inner.folio {
+  --binding: #867160;
+  --rule: #89654945;
+  --stock: #fffaf0;
+  --shade: #d2b996;
+  --edge: #f8eedb;
+  --progress-ink:#523a2b;
+  /* 单页按宽高 3:4 排版。给两侧工具留出空间，矮窗口保留基本行宽。 */
+  --page:max(460px,calc((100dvh - 2 * var(--inset) - 10px) * .75));
+  --side:max(154px,calc((100% - var(--page)) / 2));
+  --gap:clamp(16px,calc(42% - 76px),76px);
+  --inset:clamp(16px,3.2vh,42px);
+  display:grid;
+  grid-template-columns:var(--side) minmax(0,1fr) var(--side);
+  grid-template-rows:minmax(0,1fr);
+  width:100%;
+  max-width:none;
+  height:100vh;
+  height:100dvh;
+  padding:var(--inset) 2vw calc(var(--inset) + 10px);
+  align-items:start;
+}
+[data-theme=dark] body:not(.read-mode) #content-inner.folio {
+  --binding:#8c523c;
+  --rule:#ffdfb63b;
+  --stock:#302a27;
+  --shade:#544239;
+  --edge:#3d342f;
+  --progress-ink:#ffe2c2;
+}
+body:not(.read-mode) #content-inner.folio #post {
+  grid-area:1/2;
+  position:relative;
+  width:100%;
+  height:100%;
+  min-width:0;
+  overflow:auto;
+  scrollbar-width:none;
+  overflow-anchor:none;
+  transition:none;
+  border:0;
+  border-block:clamp(12px,2.4vh,26px) solid transparent;
+  border-radius:3px 2px 2px 5px;
+  --margin:max(8%,calc((100% - 37 * var(--size,18px)) / 2));
+  padding:0 var(--margin) 0 calc(var(--margin) + 10px);
+  background:linear-gradient(90deg,#66330c26,transparent 8px,#80401410 16px,#632e0b1f 20px,transparent 37px),var(--stock);
+  box-shadow:-6px 0 var(--binding), 1px 1px var(--shade),3px 3px var(--edge),4px 4px var(--shade),6px 6px var(--edge),7px 7px var(--shade),7px 9px 0 2px var(--binding),0 22px 42px -20px #51270a66;
+  backdrop-filter:none;
+}
+/* 渐隐层紧贴滚动区上下边缘，顶部留白由渐隐层自身提供。 */
+body:not(.read-mode) .folio #post::before,
+body:not(.read-mode) .folio #post::after {
+  content:"";
+  display:block;
+  position:sticky;
+  height:20px;
+  z-index:2;
+  pointer-events:none;
+}
+body:not(.read-mode) .folio #post::before {
+  top:0;
+  margin:0 0 -10px;
+  background:linear-gradient(var(--stock) 2px,transparent);
+}
+body:not(.read-mode) .folio #post::after {
+  bottom:0;
+  margin:4px 0 0;
+  background:linear-gradient(to top,var(--stock) 2px,transparent);
+}
+.running-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-bottom:11px;
+  border-bottom:1px solid var(--rule);
+  color:var(--card-meta);
+  font:14px/1.5 var(--song);
+  letter-spacing:.12em;
+}
+.running-head a {color:inherit;padding:3px 0}
+.running-head a:hover {color:var(--accent);text-decoration:underline}
+body:not(.read-mode) .folio #post > #post-info {text-align:center;margin:clamp(20px,3.5vh,40px) 0}
+body:not(.read-mode) .folio #post > #post-info .post-title {
+  padding:0;
+  margin:0 0 14px;
+  display:block;
+  border:0;
+  font:400 clamp(28px,3.7vh,38px)/1.4 var(--song);
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+}
+.folio #post > #post-info #post-meta {font:13px/1.8 "Microsoft YaHei",sans-serif;color:var(--card-meta)}
+.folio #post-info #post-meta .post-meta-icon {display:none}
+.folio #post-info #post-meta .post-meta-separator {color:var(--rule);margin:0 9px}
+.folio #post #post-info #post-meta > div {display:inline}
+.folio #post #post-meta .meta-secondline > span:first-child {display:inline}
+body:not(.read-mode) #content-inner.folio #post #article-container {
+  font:400 var(--size,18px)/var(--leading,2) var(--song);letter-spacing:.025em;
+  text-align:justify;
+}
+body:not(.read-mode) #content-inner.folio #post #article-container > p {
+  margin:0 0 .7em;text-indent:2em;
+}
+body:not(.read-mode) #content-inner.folio #post #article-container h2 {
+  margin:1.95em 0 1em;
+  padding:0;
+  border:0;
+  font:600 1.25em/1.6 var(--song);
+  letter-spacing:.06em;
+}
+body:not(.read-mode) #content-inner.folio #post .post-copyright {
+  margin:24px 0 0;
+  border:0;
+  border-top:1px solid var(--rule);
+  border-radius:0;
+  padding:20px 0 0;
+  background:none;
+  color:var(--card-meta);
+  font-size:13px;
+}
+.folio #post .post-copyright::before,.folio #post .post-copyright i {display:none}
+.folio #post .custom-hr {margin:16px 0 24px}
+.folio #post #post-comment {font-family:"Microsoft YaHei",sans-serif}
+/* 书页两侧 */
+body:not(.read-mode) #content-inner.folio #aside-content {
+  grid-area:1/1; width:calc(100% - var(--gap)); max-width:188px; padding:0; justify-self:end;
+  margin:clamp(48px,13vh,116px) var(--gap) 0 0; max-height:84%; overflow:auto; color:var(--progress-ink);
+}
+.chapter-list h2,dialog h2 {font:normal 19px/1.6 var(--song,Georgia,SimSun,serif);margin:0 0 17px;color:inherit;letter-spacing:.1em}
+.chapter-list a {
+  display:flex; align-items:baseline; gap:11px; padding:10px 0 10px 12px;
+  border-left:2px solid transparent; font:16px/1.6 var(--song,Georgia,SimSun,serif);
+  color:inherit;
+}
+.chapter-list small {font:italic 13px Georgia,serif; opacity:.8}
+.chapter-list a[aria-current] {border-color:currentColor;font-weight:bold}
+.chapter-list a:hover,.back-index:hover {text-decoration:underline;text-underline-offset:4px}
+.back-index {display:inline-block;color:inherit;font-size:14px;margin-top:22px}
+.reading-progress:not([hidden]) {
+  grid-area:1/3;display:flex;
+  flex-direction:column;align-items:center;gap:10px;margin-top:8vh;
+  color:var(--progress-ink);font:15px/1.6 var(--song);
+}
+.value {font:18px/1.25 Georgia,serif;font-variant-numeric:tabular-nums}
+input.track {
+  --line:linear-gradient(to bottom,currentColor var(--read),#86634b48 var(--read));
+  display:block; writing-mode:vertical-lr;direction:ltr;
+  width:36px;height:clamp(90px,31vh,310px);appearance:none;
+  padding:0;margin:0;cursor:pointer;color:inherit;touch-action:none;
+  border:0;background:var(--line) center/2px 100% no-repeat;
+}
+.track::-webkit-slider-thumb {appearance:none;width:11px;height:11px;border-radius:50%;background:currentColor}
+.track::-moz-range-thumb {width:11px;height:11px;border:0;border-radius:50%;background:currentColor}
+.track:focus-visible,button:focus-visible,.folio a:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+.reading-progress button {color:inherit; font:22px/1.6 Georgia,serif; border-top:1px solid var(--rule);margin-top:8px;padding:6px 12px}
+.reading-progress button:hover {background:#fff3df45}
+.folio button,.phone-tools button,dialog button,#resume button {cursor:pointer}
+.folio .turns {
+  display:flex; gap:20px; margin-top:48px; padding-top:22px;
+  border-top:1px solid var(--rule);
+}
+.turns a {max-width:49%;color:var(--font-color);font:17px/1.6 var(--song)}
+.turns small {display:block; color:var(--card-meta); font:13px/1.6 "Microsoft YaHei",sans-serif;margin-bottom:5px}
+.turns [rel=next] {margin-left:auto;text-align:right}
+.turns a:hover {color:var(--accent)}
+.folio[data-stock=white] #post,.folio[data-stock=green] #post {
+  --stock:#fff;--font-color:#373430;--card-meta:#62574c;--accent:#724132;
+  --text-highlight-color:#29241f;--glass-line:#74543738;--glass-inset:#79684208;
+  --rule:#74543738;--glass-tint:255 250 240;
+}
+.folio[data-stock=green] #post {--stock:#e8efdf;--accent:#435a39;--card-meta:#55634c}
+.folio[data-stock=night] #post {
+  --stock:#2d2927;--text-highlight-color:#f9efdd;--font-color:#e8dccb;--accent:#f4c694;
+  --card-meta:#d0bda7;--glass-inset:#fff4dd08;--glass-line:#ffdfb63b;
+  --rule:#ffdfb63b;--edge:#4d4238;--shade:#30221c;--glass-tint:43 36 34;
+}
+body:not(.read-mode) #content-inner.folio #post {color:var(--font-color)}
+.read-mode #content-inner.folio {padding-block:0}
+.read-mode .folio #post {height:100dvh;overflow:auto;transition:none}
+.folio #post:focus {outline:none}
+.read-mode .reading-progress,.read-mode .phone-tools,.read-mode #page-header.post-bg,.phone-tools {display:none}
+body:has(.folio) #rightside.rightside-show.quiet:not(:hover,:focus-within,:has(.show)) {opacity:.14}
+dialog,#resume {
+  color:#47382d; background:#fffaf1; border:1px solid #957e6238; border-radius:9px;
+  box-shadow:0 12px 45px #36221230;font:15px/1.6 "Microsoft YaHei",sans-serif;
+}
+dialog {position:fixed;inset:0;margin:auto;width:min(330px,92vw);max-height:90dvh;padding:24px}
+dialog::backdrop {background:#25190f26}
+dialog button,#resume button {background:transparent; color:inherit;border:none; padding:4px}
+dialog button:hover,#resume button:hover {text-decoration:underline}
+dialog .close:not(.done) {position:absolute;top:12px;right:12px;font-size:23px;width:42px}
+.setting,.swatches,.actions {display:flex;align-items:center;justify-content:space-between}
+.setting {margin:14px 0;gap:7px}
+.setting span {margin-right:auto}
+.setting button {width:36px; height:35px;border:1px solid #8b735e42;border-radius:5px}
+.setting output {min-width:58px;text-align:center;font-variant-numeric:tabular-nums}
+.setting button:disabled {opacity:.4;cursor:default}
+.swatches {padding:7px 0 22px;gap:6px}
+.swatches button {flex:1;border:1px solid #8b735e40;border-radius:5px;height:43px;font-size:14px}
+.swatches [data-stock=white]{background:white}
+.swatches [data-stock=green]{background:#e8efdf}
+.swatches [data-stock=night]{background:#2d2927;color:#f6e8d7}
+.swatches [aria-pressed=true]{outline:2px solid #825b40;outline-offset:1px}
+.actions {border-top:1px solid #8b735e42;padding-top:14px}
+.actions .done {background:#755744;color:#fffaf1;border-radius:5px;padding:7px 22px}
+#resume:not([hidden]) {position:fixed;bottom:60px;left:50%;transform:translateX(-50%);padding:8px 15px;white-space:nowrap;z-index:107;font-size:14px}
+#resume button {margin-left:12px;text-decoration:underline}
+@media(min-width:901px) {
+  .reading-progress:not([hidden]) {
+    justify-self:start;
+    margin:clamp(48px,13vh,116px) 0 0 var(--gap);
+  }
+}
+@media(min-width:901px) and (max-width:1100px) {
+  .chapter-list a {padding-left:7px;gap:7px;font-size:15px}
+}
+@media(max-width:900px) {
+  body:not(.read-mode) #content-inner.folio {grid-template-columns:minmax(0,var(--page));justify-content:center;padding-inline:22px}
+  body:not(.read-mode) #content-inner.folio #post {grid-area:1/1}
+  #content-inner.folio #aside-content,.reading-progress>span,.reading-progress .value,.reading-progress button {display:none}
+  .reading-progress:not([hidden]) {position:fixed;inset:0 0 auto 0;z-index:110;margin:0;pointer-events:none}
+  input.track {
+    --line:linear-gradient(to right,#9f5837 var(--read),#c8ad946b var(--read));
+    width:100%;height:20px;writing-mode:horizontal-tb;pointer-events:auto;
+    background:var(--line) top/100% 4px no-repeat;
+  }
+  .track::-webkit-slider-thumb {opacity:0}
+  .track::-moz-range-thumb {opacity:0}
+  body:has(.folio) #rightside {bottom:calc(94px + env(safe-area-inset-bottom));right:-54px}
+  body:has(.folio) #rightside > div > :is(button,a) {width:32px;height:32px;line-height:30px}
+  .phone-tools {display:flex;flex-direction:column;gap:5px;position:fixed;bottom:calc(25px + env(safe-area-inset-bottom));right:4px;z-index:92;transition:opacity .3s}
+  .phone-tools button {font:16px/1.3 Georgia,serif;color:#fff9ef;padding:0;width:32px;height:32px;border-radius:9px;
+    border:1px solid #ffffffb3;box-shadow:0 3px 10px #40241324;background:#635144e8}
+  .phone-tools i {font-size:14px}
+  .phone-tools.quiet:not(:focus-within,:hover) {opacity:.32}
+  #resume:not([hidden]) {bottom:74px}
+  .turns a {font-size:15px}
+}
+@media(max-width:650px) {
+  body:not(.read-mode) #content-inner.folio {--inset:clamp(12px,2vh,28px);--page:100%;padding-inline:16px}
+  body:not(.read-mode) #content-inner.folio #post {padding-inline:25px 24px;background:linear-gradient(90deg,#74370923,transparent 12px),var(--stock)}
+  .running-head {font-size:13px;padding-bottom:8px}
+  body:not(.read-mode) .folio #post > #post-info {margin:27px 0}
+  body:not(.read-mode) .folio #post > #post-info .post-title {font-size:27px;margin-bottom:10px}
+  .folio #post > #post-info #post-meta {font-size:12px}
+  .folio #post #post-info #post-meta > .meta-secondline {display:block}
+  .folio #post #post-meta .meta-secondline > span:first-child {display:none}
+  .folio #post-info #post-meta .post-meta-separator {margin:0 5px}
+  body:not(.read-mode) #content-inner.folio #post #article-container {font:400 var(--size,17px)/var(--leading,2) var(--song);letter-spacing:0}
+  body:not(.read-mode) #content-inner.folio #post .post-copyright {margin-top:30px}
+}
+
+/* 横幅保留图片原比例，点击查看完整构图。 */
+#page-header.post-bg {
+  height:clamp(280px,44svh,400px);
+  background-color:#10212b;
+  overflow:hidden;
+  transition:none;
+}
+#page-header.post-bg .show-cover {
+  position:absolute;inset:0;
+  padding:0;border:0;background:none;
+  width:100%;height:100%;
+  cursor:zoom-in;
+}
+.show-cover:focus-visible {outline:2px solid var(--cover-ink);outline-offset:-5px}
+.show-cover img {display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.show-cover::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,#07111b77,transparent 36%,#070e199e),
+             linear-gradient(90deg,#08121860,transparent 80%);
+}
+.show-cover i {
+  position:absolute;z-index:1;right:32px;bottom:30px;
+  font-size:18px;color:var(--cover-ink);opacity:.8;
+}
+.show-cover:hover i {opacity:1}
+#page-header.post-bg #post-info {
+  inset:auto 0 clamp(24px,4vh,42px);
+  width:min(1170px,84%);
+  margin:auto;
+  text-align:left;
+  text-shadow:0 1px 6px #07121a99;
+  pointer-events:none;
+}
+#page-header.post-bg #post-info > * {padding:0;color:var(--cover-ink)}
+#page-header.post-bg #post-info .post-title {
+  font:500 clamp(30px,2.65vw,40px)/1.4 Georgia,var(--cover-song);
+  letter-spacing:.04em;
+  margin:0 0 10px;
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+}
+#page-header #post-info #post-meta {
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 16px;
+  font:400 13px/1.85 "Noto Sans SC","Microsoft YaHei",sans-serif;
+  opacity:.92;
+}
+#post-info #post-meta .meta-secondline .post-meta-separator {display:none}
+.folio .running-head {margin-bottom:clamp(22px,3vh,34px)}
+html:has(#full-cover:open) {overflow:hidden}
+dialog#full-cover {
+  padding:0;border:0;border-radius:0;
+  width:100%;height:100%;max-width:none;max-height:none;
+  background:transparent;box-shadow:none;cursor:zoom-out;
+}
+#full-cover::backdrop {background:#080c11f5}
+#full-cover img {display:block;width:100%;height:100%;object-fit:contain}
+#full-cover button {
+  position:absolute;right:16px;top:16px;
+  color:#fff8e9;background:#0b121da8;
+  width:42px;height:42px;border-radius:50%;font:28px/1 sans-serif;
+}
+#page-header.post-bg #nav {
+  position:absolute;
+  top:0;
+  transform:none;
+  background:none;
+  box-shadow:none;
+  backdrop-filter:none;
+}
+#page-header.post-bg #nav #blog-info .nav-site-title {display:inline}
+#page-header.post-bg #nav #blog-info .nav-page-title {display:none}
+html:has(body:not(.read-mode,.at-cover-top) .show-cover) {scroll-snap-type:y proximity}
+body:not(.read-mode) .folio {scroll-snap-align:start;scroll-snap-stop:always}
+body:has(.show-cover) #footer {scroll-snap-align:end}
+body.cover-open :is(.phone-tools,#rightside) {visibility:hidden}
+body.cover-open:not(.read-mode) #content-inner.folio #post {overflow:hidden}
+@media(max-width:900px) {
+  body.cover-open .reading-progress {visibility:hidden}
+}
+@media(max-width:768px) {
+  #page-header.post-bg {height:clamp(242px,31svh,292px)}
+  #page-header.post-bg #post-info {width:auto;left:22px;right:42px;bottom:22px}
+  #page-header.post-bg #post-info .post-title {font-size:clamp(23px,6.4vw,30px)}
+  #page-header #post-info #post-meta {font-size:12px;column-gap:10px}
+  .show-cover i {right:16px;bottom:25px;font-size:16px}
+  #post-info #post-meta .post-meta-date {display:flex;flex-wrap:wrap;align-items:center}
+  #post-info #post-meta .post-meta-date .post-meta-separator {margin:0 3px}
+}
+
+#post-info a {pointer-events:auto}
+body:has(.folio) #go-up .scroll-percent {display:none}
+body:has(.folio) #go-up i {display:inline-block}

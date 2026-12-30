@@ -1,5 +1,69 @@
 extends includes/layout.pug
 
 block content
-  include ./includes/mixins/indexPostUI.pug
-  +indexPostUI
+  section.spread(aria-label='私人文集')
+    section.jacket#book-info(aria-label='作者与站点信息')
+      .profile
+        .avatar-img
+          img(src=url_for(theme.avatar.img) alt=config.author)
+        .author-info-name= config.author
+        .author-info-description!= theme.aside.card_author.description || config.description
+        .site-data
+          each count, key in {articles:site.posts.length, tags:site.tags.length, categories:site.categories.length}
+            - const dest = {articles:config.archive_dir, tags:config.tag_dir, categories:config.category_dir}[key]
+            a(href=url_for(dest + '/'))
+              .headline= _p('aside.' + key)
+              .length-num= count
+        if theme.social
+          .card-info-social-icons
+            != partial('includes/header/social', {}, {cache:true})
+        if theme.aside.card_announcement.enable
+          .announcement_content!= theme.aside.card_announcement.content
+      .colophon
+        details(name='site')
+          summary 归档
+          != list_archives({type:'monthly', format:'MMMM YYYY', class:'card-archive', show_count:true})
+        details(name='site')
+          summary 网站信息
+          .webinfo
+            if theme.footer.owner.since
+              .webinfo-item
+                span 建站日期
+                time= String(theme.footer.owner.since).replace(/\//g,'.')
+            .webinfo-item
+              span 文章数目
+              span= site.posts.length
+            if theme.busuanzi.site_uv
+              .webinfo-item
+                span 本站访客数
+                span#busuanzi_value_site_uv —
+            if theme.busuanzi.site_pv
+              .webinfo-item
+                span 本站总浏览量
+                span#busuanzi_value_site_pv —
+            .webinfo-item
+              span 最后更新时间
+              span#last-push-date(data-lastPushDate=date_xml(Date.now()))= date(Date.now())
+      a.turn(href='#recent-posts') 查看目录 →
+    section.paper#recent-posts(aria-labelledby='index-title')
+      h2#index-title 目录
+      .index-body
+        .entries#article-list(role='region' aria-label='文章列表' tabindex='0')
+          - let lastYear
+          each article, index in page.posts.data
+            - const year = date(article.date, 'YYYY')
+            if lastYear !== year
+              h3= year
+              - lastYear = year
+            a.entry(href=url_for(article.link || article.path))
+              span.entry-no= String(index + 1).padStart(2, '0')
+              span.entry-text
+                span.entry-heading
+                  span.entry-title= article.title || _p('no_title')
+                  time(datetime=date_xml(article.date))= date(article.date, 'MM.DD')
+                span.excerpt= postDesc(article)
+              if article.cover_type === 'img' && theme.cover.index_enable
+                span.miniature
+                  img(src=url_for(article.cover) alt='' loading='lazy')
+        input.index-scroll(type='range' value='0' min='0' aria-label='滚动文章目录' aria-controls='article-list' hidden)
+      a.turn(href='#book-info') ← 作者与站点

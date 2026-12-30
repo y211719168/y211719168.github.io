@@ -1,7 +1,10 @@
 extends includes/layout.pug
 
 block content
-  #post
+  #post(tabindex='0' role='region' aria-label='文章书页')
+    .running-head
+      a(href=url_for('/') + '#recent-posts') ← 文集目录
+      span.site-name= config.title
     if top_img === false
       include includes/header/post-info.pug
 
@@ -10,6 +13,13 @@ block content
         include includes/post/outdate-notice.pug
       else
         !=page.content
+    if theme.post_pagination && (page.prev || page.next)
+      nav.turns(aria-label='翻篇')
+        each item, direction in {prev:page.prev, next:page.next}
+          if item
+            a(href=url_for(item.path) rel=direction)
+              small= direction === 'prev' ? '← 上一篇' : '下一篇 →'
+              = item.title
     include includes/post/post-copyright.pug
     .tag_share
       if (page.tags.length > 0 && theme.post_meta.post.tags)
@@ -25,11 +35,16 @@ block content
     if theme.ad && theme.ad.post
       .ads-wrap!=theme.ad.post
 
-    if theme.post_pagination
-      include includes/pagination.pug
     if theme.related_post && theme.related_post.enable
       != related_posts(page,site.posts)
 
     if page.comments !== false && theme.comments.use
       - var commentsJsLoad = true
       !=partial('includes/third-party/comments/index', {}, {cache: true})
+  aside.aside-content#aside-content
+    include includes/chapters.pug
+  aside.reading-progress(aria-label='阅读进度' hidden)
+    span 阅读进度
+    input.track(type='range' aria-label='调整阅读进度' min='0' max='100' value='0')
+    output.value(aria-hidden='true')
+    button.open-settings(aria-label='阅读设置' title='字号、行距和纸张') Aa

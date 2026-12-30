@@ -7,7 +7,7 @@
   else isHighlightShrink = theme.code_blocks.shrink
 
   var showToc = false
-  if (theme.aside.enable && page.aside !== false) {
+  if (!folio && theme.aside.enable && page.aside !== false) {
     let tocEnable = false
     if (globalPageType === 'post' && theme.toc.post) tocEnable = true
     else if (globalPageType === 'page' && theme.toc.page) tocEnable = true

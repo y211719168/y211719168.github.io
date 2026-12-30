@@ -1,4 +1,6 @@
 - var globalPageType = getPageType(page, is_home)
+- const book = globalPageType === 'home'
+- const folio = globalPageType === 'post'
 - var htmlClassHideAside = theme.aside.enable && theme.aside.hide ? 'hide-aside' : ''
 - page.aside = globalPageType === 'archive' ? theme.aside.display.archive: globalPageType === 'category' ? theme.aside.display.category : globalPageType === 'tag' ? theme.aside.display.tag : page.aside
 - var hideAside = !theme.aside.enable || page.aside === false ? 'hide-aside' : ''
@@ -9,7 +11,7 @@ doctype html
 html(lang=config.language data-theme=theme.display_mode class=htmlClassHideAside)
   head
     include ./head.pug
-  body
+  body(class=folio ? 'cover-open at-cover-top' : '')
     !=partial('includes/loading/index', {}, {cache: true})
 
     if theme.background
@@ -20,18 +22,23 @@ html(lang=config.language data-theme=theme.display_mode class=htmlClassHideAside
     #body-wrap(class=pageType)
       include ./header/index.pug
 
-      main#content-inner.layout(class=hideAside)
+      main#content-inner.layout(class=book ? 'book' : folio ? 'folio' : hideAside)
         if body
           div!= body
         else
           block content
-          if theme.aside.enable && page.aside !== false
+          if !book && !folio && theme.aside.enable && page.aside !== false
             include widget/index.pug
 
       - const footerBg = theme.footer_img
-      - const footer_bg = footerBg ? footerBg === true ? bg_img : getBgPath(footerBg) : ''
+      - const footer_bg = footerBg ? getBgPath(footerBg === true ? theme.index_img : footerBg) : ''
       footer#footer(style=footer_bg)
         !=partial('includes/footer', {}, {cache: true})
 
     include ./rightside.pug
     include ./additional-js.pug
+    if book
+      script(src=url_for('/reading/book.js'))
+    if folio
+      include ./reader.pug
+      script(src=url_for('/reading/reader.js'))

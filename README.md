@@ -12,11 +12,13 @@
 
 Git 默认忽略 `source/_drafts/`，请单独备份。只在准备公开时将图片放入 `source/img/`，这里的图片会随网站发布。
 
-## 全站毛玻璃
+## 文集与阅读
 
-首页、文章页、归档等页面的主体和侧栏共用[毛玻璃样式](themes/butterfly/layout/includes/head/glass.css)。浅色和深色卡片的底色不透明度均为 40%，背景模糊 18px，描边宽 2px。调整 `--glass-opacity` 可改变底色不透明度，`--glass-edge` 控制描边颜色。版权说明和 Twikoo 评论框沿用卡片配色，独立阅读模式保留原样。
+首页保留固定夜景，向下滚动进入对开文集。左页显示作者与站点信息，右页按年份展示文章。手机上点「查看目录」切换。首页通过 `index_generator.per_page: 0` 在同一目录内滚动，归档分页独立。目录、订阅和翻篇链接由 Hexo 生成。仅将正式文章放入 `source/_posts/`，本地试读文件保留在仓库之外。
 
-全站卡片使用白边白字。浅色模式只压低卡片背后的亮度，保留原背景和各页封面。在 `_config.butterfly.yml` 中将 `canvas_nest.enable` 设为 `false`，全站关闭背景粒子和连线。
+文章标题和日期放在横幅左下角，点击可查看完整封面。默认封面的缩略图是 `source/img/cover.webp`，原图是 `source/img/cover-full.png`。新文章可在文首设置 `cover`。正文的二级标题（`##`）会出现在本篇目录中。拖动进度条跳转，点 Aa 设置字号、行距和纸张。阅读位置与偏好保存在当前浏览器。
+
+模板位于 [Butterfly 布局目录](themes/butterfly/layout)，[全站配色与落款](themes/butterfly/layout/includes/head/glass.css) 和 [文集样式与交互](themes/butterfly/source/reading) 分开维护。页脚标注基于 Butterfly 定制，年份随构建更新。
 
 ## 发布到 GitHub Pages
 
