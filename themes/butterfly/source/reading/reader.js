@@ -4,17 +4,22 @@
   const post = $('#post')
   const title = $('#post-info .post-title')
   const article = $('#article-container')
-  const sections = [article,...article.querySelectorAll('h2')]
+  const headings = [...article.querySelectorAll('h2')]
+  const sections = [article,...headings]
+  // 文章有小标题时目录只列小标题；没有小标题才显示自动补充的「开篇」。
+  const entries = headings.length ? headings : [article]
+  const offset = headings.length ? 1 : 0
   // 从文章真实标题生成两份目录，保留 Hexo 的中文锚点。
   for (const nav of document.querySelectorAll('.chapter-list')) {
-    sections.forEach((section,i)=>{
+    entries.forEach((section,i)=>{
       const link=document.createElement('a')
       const n=document.createElement('small')
       n.textContent=String(i+1).padStart(2,'0')
-      if (i && !section.id) section.id='chapter-'+i
-      link.href=i?'#'+encodeURIComponent(section.id):'#post-info'
-      link.dataset.chapter=i
-      link.append(n,i?section.textContent.trim():'开篇')
+      const index=i+offset
+      if (index && !section.id) section.id='chapter-'+index
+      link.href=index?'#'+encodeURIComponent(section.id):'#post-info'
+      link.dataset.chapter=index
+      link.append(n,index?section.textContent.trim():'开篇')
       nav.append(link)
     })
   }
