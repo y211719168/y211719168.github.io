@@ -69,9 +69,9 @@ link(rel='stylesheet', href=url_for(theme.asset.fontawesome))
 style
   include ./head/glass.css
 if book || folio
-  link(rel='stylesheet' href=url_for('/reading/paper.css') + '?v=paper4')
+  link(rel='stylesheet' href=url_for('/reading/paper.css') + '?v=paper5')
 if book
-  link(rel='stylesheet' href=url_for('/reading/book.css?v=6'))
+  link(rel='stylesheet' href=url_for('/reading/book.css?v=7'))
 
 if (theme.snackbar && theme.snackbar.enable)
   link(rel='stylesheet', href=url_for(theme.asset.snackbar_css) media="print" onload="this.media='all'")

@@ -15,8 +15,8 @@ body:not(.read-mode) #content-inner.folio {
   --shade: #d2b996;
   --edge: #f8eedb;
   --progress-ink:#523a2b;
-  /* 单页按宽高 3:4 排版。给两侧工具留出空间，矮窗口保留基本行宽。 */
-  --page:max(460px,calc((100dvh - 2 * var(--inset) - 10px) * .75));
+  /* 放宽桌面正文，仍给目录和进度条留出空间。 */
+  --page:clamp(540px,calc((100dvh - 2 * var(--inset) - 10px) * .95),792px);
   --side:max(154px,calc((100% - var(--page)) / 2));
   --gap:clamp(16px,calc(42% - 76px),76px);
   --inset:clamp(16px,3.2vh,42px);
@@ -232,7 +232,10 @@ dialog .close:not(.done) {position:absolute;top:12px;right:12px;font-size:23px;w
   .chapter-list a {padding-left:7px;gap:7px;font-size:15px}
 }
 @media(max-width:900px) {
-  body:not(.read-mode) #content-inner.folio {grid-template-columns:minmax(0,var(--page));justify-content:center;padding-inline:22px}
+  body:not(.read-mode) #content-inner.folio {
+    --page:max(460px,calc((100dvh - 2 * var(--inset) - 10px) * .75));
+    grid-template-columns:minmax(0,var(--page));justify-content:center;padding-inline:22px;
+  }
   body:not(.read-mode) #content-inner.folio #post {grid-area:1/1}
   #content-inner.folio #aside-content,.reading-progress>span,.reading-progress .value,.reading-progress button {display:none}
   .reading-progress:not([hidden]) {position:fixed;inset:0 0 auto 0;z-index:110;margin:0;pointer-events:none}

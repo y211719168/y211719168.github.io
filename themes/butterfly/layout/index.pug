@@ -37,10 +37,12 @@ block content
             a.entry(href=url_for(article.link || article.path))
               span.entry-no= String(index + 1).padStart(2, '0')
               span.entry-text
-                span.entry-heading
-                  span.entry-title= article.title || _p('no_title')
+                span.entry-title= article.title || _p('no_title')
+                span.entry-meta
                   time(datetime=date_xml(article.date))= date(article.date, 'MM.DD')
-                span.excerpt= postDesc(article)
+                  - const excerpt = postDesc(article)
+                  if excerpt
+                    span.excerpt= excerpt.trim() === '...' ? strip_html(article.content.replace(/<h[1-6]\b[^>]*>.*?<\/h[1-6]>/gi, '')).trim().slice(0, 80) : excerpt
               if article.cover_type === 'img' && theme.cover.index_enable
                 span.miniature
                   img(src=url_for(article.cover) alt='' loading='lazy')
