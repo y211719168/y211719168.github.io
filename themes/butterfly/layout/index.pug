@@ -48,7 +48,7 @@ block content
         input.index-scroll(type='range' value='0' min='0' aria-label='滚动文章目录' aria-controls='article-list' hidden)
       .page-turns
         a.turn.mobile-turn(href='#book-info') ← 作者
-        a.turn.next-leaf(href='#book-friends')
+        a.turn.next-leaf(href='#book-friends' draggable='false' title='点击或向左拖动翻页')
           | 友链
           span.wide-label 与站点消息
           |  →
@@ -69,7 +69,7 @@ block content
                 span.friend-note= friend.descr
               span.outbound(aria-hidden='true') ↗
       .page-turns
-        a.turn(href='#recent-posts') ← 文集目录
+        a.turn(href='#recent-posts' draggable='false' title='点击或向右拖动翻回') ← 文集目录
         a.turn.mobile-turn(href='#book-news') 站点消息 →
     section.paper#book-news(aria-labelledby='news-title' tabindex='-1')
       h2.page-heading#news-title 站点消息

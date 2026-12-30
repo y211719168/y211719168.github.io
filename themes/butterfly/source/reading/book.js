@@ -27,87 +27,181 @@
   const reduced = matchMedia('(prefers-reduced-motion:reduce)')
   const current = () => Math.max(0, pages.findIndex(page => '#' + page.id === location.hash))
   let index = current()
-  let motion = []
+  let drag, fold, frame
 
-  function loadFriends() {
-    if (index < 2 || (single.matches && index !== 2)) return
+  function loadFriends(target) {
+    if (target < 2 || (single.matches && target !== 2)) return
     for (const img of spread.querySelectorAll('img[data-src]')) {
       img.onerror = () => img.remove()
       img.src = img.dataset.src
       delete img.dataset.src
     }
   }
-  function stop() {
-    motion.forEach(effect => effect.cancel())
-    motion = []
-  }
-  function turn(from, to) {
-    stop()
-    if (reduced.matches || !spread.animate) return
-    const reverse = from > to
-    const settings = {
-      duration: single.matches ? 430 : 740,
-      easing:'cubic-bezier(.42,0,.22,1)',
-      direction: reverse ? 'reverse' : 'normal'
-    }
-    // 目录和友链是同一张纸的正反面。按页宽调透视，避免上沿划出窗口。
-    const depth = pages[0].offsetWidth * 17
-    function leaf(page, start, end) {
-      const frames = [start, (start+end)/2, end].map((angle,i) => ({
-        visibility:'visible', zIndex:2,
-        transform:'perspective(' + depth + 'px) rotateY(' + angle + 'deg)',
-        boxShadow: i===1 ? '0 8px 36px #32160744' : '0 1px 4px #32160716',
-        filter: i===1 ? 'brightness(.87)' : 'brightness(1)'
-      }))
-      motion.push(page.animate(frames,settings))
-    }
-    function underneath(page) {
-      motion.push(page.animate([{visibility:'visible'}, {visibility:'visible'}],settings))
-    }
-    if (single.matches) {
-      underneath(pages[Math.max(from,to)])
-      leaf(pages[Math.min(from,to)],0,-91)
+
+  // 翻动只使用现有书页。先固定底页，再按同一条折痕裁切正反面。
+  function begin(target) {
+    loadFriends(target)
+    const dir = target > index ? 1 : -1
+    const front = single.matches ? pages[index] : pages[dir > 0 ? 1 : 2]
+    const back = single.matches ? null : pages[dir > 0 ? 2 : 1]
+    const {width, height} = front.getBoundingClientRect()
+    fold = {front, back, target, dir, width, height, p:0}
+    spread.classList.add('is-turning')
+    pages[target].style.visibility = 'visible'
+    if (back) {
+      pages[3].style.visibility = 'visible'
+      pages[0].style.visibility = 'visible'
+      back.style.visibility = 'visible'
+      back.style.zIndex = '2'
+      back.style.transformOrigin = dir > 0 ? 'right top' : 'left top'
+      back.classList.add('moving-leaf')
     } else {
-      underneath(pages[0])
-      underneath(pages[3])
-      leaf(pages[1],0,-180)
-      leaf(pages[2],180,0)
+      front.style.transformOrigin = dir > 0 ? 'left center' : 'right center'
     }
+    front.style.zIndex = '1'
+  }
+
+  function draw(p) {
+    const {front,back,dir,width:w,height:h} = fold
+    fold.p = p
+    if (!back) {
+      const angle = -dir * Math.acos(1-p)
+      front.style.transform = 'perspective(' + 17*w + 'px) rotateY(' + angle + 'rad)'
+      front.style.filter = 'brightness(' + (1 - p*.18) + ')'
+      return
+    }
+    // 折线在页底和页顶的交点。纸背绕折线镜像，翻回时左右对称。
+    const bottom = w * (1-p)
+    const slope = Math.min(.2, .025*h/Math.max(1,w*p)) * Math.cos(p*Math.PI/2)
+    const top = bottom + slope*h
+    const x = n => (dir > 0 ? n : w-n) + 'px'
+    const polygon = (a,b) => 'polygon(' + x(0) + ' 0,' + x(a) + ' 0,' + x(b) + ' 100%,' + x(0) + ' 100%)'
+    front.style.clipPath = polygon(top,bottom)
+    back.style.clipPath = polygon(w-top,w-bottom)
+    const angle = Math.atan(slope)
+    const offset = 2*top / (1+slope*slope)
+    back.style.transform = 'translate(' + dir*offset + 'px,' + slope*offset + 'px) rotate(' + dir*2*angle + 'rad)'
+    back.style.setProperty('--crease-angle',dir*(Math.PI/2-angle) + 'rad')
+    back.style.setProperty('--crease',w*p*Math.cos(angle) + 'px')
+    back.style.setProperty('--curl',Math.min(1, (1-p)*6))
+  }
+
+  function clear() {
+    cancelAnimationFrame(frame)
+    drag = null
+    if (!fold) return
+    for (const page of pages) {
+      page.classList.remove('moving-leaf')
+      for (const property of ['visibility','z-index','transform','transform-origin','filter','clip-path','--crease-angle','--crease','--curl']) {
+        page.style.removeProperty(property)
+      }
+    }
+    spread.classList.remove('is-turning')
+    fold = null
+  }
+
+  // 最后一帧同时切换锚点、移除临时样式，避免旧页在新页上闪回。
+  function settle(commit, automatic=false) {
+    const {p, target} = fold
+    const end = commit ? 1 : 0
+    const duration = (single.matches ? 420 : 680) * Math.abs(end-p)
+    const start = performance.now()
+    function tick(now) {
+      const t = duration ? Math.min(1,Math.max(0,(now-start)/duration)) : 1
+      if (t < 1) {
+        const ease = automatic ? t*t*(3-2*t) : 1-(1-t)**3
+        draw(p+(end-p)*ease)
+        frame = requestAnimationFrame(tick)
+      } else {
+        clear()
+        if (commit) location.hash = pages[target].id
+      }
+    }
+    tick(start)
+  }
+
+  function targetFor(dir) {
+    if (single.matches) return index + dir
+    if (dir > 0 && index < 2) return 2
+    if (dir < 0 && index >= 2) return 1
+    return -1
+  }
+  function turn(target) {
+    if (!pages[target] || fold || target === index) return
+    if (reduced.matches) {
+      location.hash = pages[target].id
+      return
+    }
+    begin(target)
+    settle(true,true)
   }
   function changePage() {
-    const old = index
+    clear()
     index = current()
-    loadFriends()
-    if (!pages[index].matches(':target')) return
-    if (single.matches ? index !== old : (index < 2) !== (old < 2)) turn(old,index)
-    pages[index].focus({preventScroll:true})
+    loadFriends(index)
+    if (pages[index].matches(':target')) pages[index].focus({preventScroll:true})
     sync()
   }
   window.addEventListener('hashchange',changePage)
-  single.addEventListener('change',()=>{stop();loadFriends()})
-  loadFriends()
+  window.addEventListener('resize',()=>{clear();loadFriends(index)})
+  window.addEventListener('blur',clear)
+  reduced.addEventListener('change',clear)
+  loadFriends(index)
 
-  function step(direction) {
-    const next = single.matches ? index + direction : direction > 0 ? 2 : 1
-    if (!pages[next] || (!single.matches && (next < 2) === (index < 2))) return
-    location.hash = pages[next].id
-  }
+  spread.addEventListener('click',event=>{
+    const link = event.target.closest('.turn,.site-shortcut')
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    turn(pages.findIndex(page=>'#'+page.id===link.hash))
+  })
   spread.addEventListener('keydown',event=>{
-    if (event.target === bar || event.altKey || event.ctrlKey || event.metaKey) return
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    if (event.key==='Escape') return clear()
+    if (event.target===bar || event.altKey || event.ctrlKey || event.metaKey) return
+    if (event.key==='ArrowLeft' || event.key==='ArrowRight') {
       event.preventDefault()
-      step(event.key === 'ArrowLeft' ? -1 : 1)
+      turn(targetFor(event.key==='ArrowLeft' ? -1 : 1))
     }
   })
-  let touch
-  spread.addEventListener('touchstart',event=>{
-    touch = event.touches.length===1 && event.target !== bar ? event.touches[0] : null
-  },{passive:true})
-  spread.addEventListener('touchend',event=>{
-    if (!touch) return
-    const dx = event.changedTouches[0].clientX - touch.clientX
-    const dy = event.changedTouches[0].clientY - touch.clientY
-    touch = null
-    if (Math.abs(dx)>60 && Math.abs(dx)>2*Math.abs(dy)) step(dx<0 ? 1 : -1)
-  },{passive:true})
+
+  // 只在横向移动后捕获指针。目录滚动、链接点击和进度滑块仍由浏览器处理。
+  spread.addEventListener('pointerdown',event=>{
+    if (fold || !event.isPrimary || event.button!==0 || event.target.closest('input,summary,button')) return
+    const page = event.target.closest('section[id]')
+    if (!page || (event.pointerType==='mouse' && event.target.closest('a:not(.turn)'))) return
+    if (event.pointerType==='mouse' && !single.matches && !page.matches('#recent-posts,#book-friends')) return
+    if (event.pointerType==='mouse') event.preventDefault()
+    drag = {id:event.pointerId,x:event.clientX,y:event.clientY,start:event.timeStamp}
+  })
+  spread.addEventListener('pointermove',event=>{
+    if (!drag || drag.id!==event.pointerId) return
+    const dx = drag.x-event.clientX
+    const dy = drag.y-event.clientY
+    if (!drag.dir) {
+      if (Math.abs(dy)>8 && Math.abs(dy)>Math.abs(dx)) { drag=null; return }
+      if (Math.abs(dx)<7 || Math.abs(dx)<Math.abs(dy)*1.4) return
+      drag.dir = Math.sign(dx)
+      drag.target = targetFor(drag.dir)
+      if (!pages[drag.target]) { drag=null; return }
+      spread.setPointerCapture(event.pointerId)
+      if (!reduced.matches) begin(drag.target)
+    }
+    drag.distance = Math.max(0,drag.dir*dx)
+    if (fold) draw(Math.min(1,drag.distance/(fold.width*(fold.back ? 2 : 1))))
+  })
+  spread.addEventListener('pointerup',event=>{
+    if (!drag || event.pointerId!==drag.id) return
+    const {dir,target,distance,start} = drag
+    drag = null
+    if (!dir) return
+    const commit = distance > pages[index].offsetWidth*.3 || (distance>60 && event.timeStamp-start<300)
+    if (fold) settle(commit)
+    else if (commit) turn(target)
+  })
+  function cancel(event) {
+    if (drag && drag.id===event.pointerId) clear()
+  }
+  spread.addEventListener('pointercancel',cancel)
+  spread.addEventListener('lostpointercapture',event=>{
+    if (event.target===spread) cancel(event)
+  })
 })()
