@@ -56,8 +56,6 @@
       back.style.zIndex = '2'
       back.style.transformOrigin = dir > 0 ? 'right top' : 'left top'
       back.classList.add('moving-leaf')
-    } else {
-      front.style.transformOrigin = dir > 0 ? 'left center' : 'right center'
     }
     front.style.zIndex = '1'
   }
@@ -66,9 +64,11 @@
     const {front,back,dir,width:w,height:h} = fold
     fold.p = p
     if (!back) {
-      const angle = -dir * Math.acos(1-p)
-      front.style.transform = 'perspective(' + 17*w + 'px) rotateY(' + angle + 'rad)'
-      front.style.filter = 'brightness(' + (1 - p*.18) + ')'
+      // 单页只移动折边，纸面文字保持原比例。靠近书壳时逐渐收起纸背。
+      const distance = p*w
+      front.style.clipPath = dir > 0 ? 'inset(0 ' + distance + 'px 0 0)' : 'inset(0 0 0 ' + distance + 'px)'
+      spread.style.setProperty('--edge-x', (dir > 0 ? w-distance : distance) + 'px')
+      spread.style.setProperty('--roll', dir*Math.min(1,distance/64,(w-distance)/96))
       return
     }
     // 折线在页底和页顶的交点。纸背绕折线镜像，翻回时左右对称。
@@ -93,10 +93,12 @@
     if (!fold) return
     for (const page of pages) {
       page.classList.remove('moving-leaf')
-      for (const property of ['visibility','z-index','transform','transform-origin','filter','clip-path','--crease-angle','--crease','--curl']) {
+      for (const property of ['visibility','z-index','transform','transform-origin','clip-path','--crease-angle','--crease','--curl']) {
         page.style.removeProperty(property)
       }
     }
+    spread.style.removeProperty('--edge-x')
+    spread.style.removeProperty('--roll')
     spread.classList.remove('is-turning')
     fold = null
   }
@@ -105,7 +107,7 @@
   function settle(commit, automatic=false, hash) {
     const {p, target} = fold
     const end = commit ? 1 : 0
-    const duration = (single.matches ? 420 : 680) * Math.abs(end-p)
+    const duration = (single.matches ? (automatic ? 360 : 280) : 680) * Math.abs(end-p)
     const start = performance.now()
     function tick(now) {
       const t = duration ? Math.min(1,Math.max(0,(now-start)/duration)) : 1
@@ -187,7 +189,8 @@
     if (!page || (event.pointerType==='mouse' && event.target.closest('a:not(.turn)'))) return
     if (event.pointerType==='mouse' && !single.matches && !page.matches('#recent-posts,#book-friends')) return
     if (event.pointerType==='mouse') event.preventDefault()
-    drag = {id:event.pointerId,x:event.clientX,y:event.clientY,start:event.timeStamp}
+    drag = {id:event.pointerId,x:event.clientX,y:event.clientY,start:event.timeStamp,
+      distance:0,last:event.timeStamp,velocity:0}
   })
   spread.addEventListener('pointermove',event=>{
     if (!drag || drag.id!==event.pointerId) return
@@ -202,15 +205,27 @@
       spread.setPointerCapture(event.pointerId)
       if (!reduced.matches) begin(drag.target)
     }
-    drag.distance = Math.max(0,drag.dir*dx)
+    const distance = Math.max(0,drag.dir*dx)
+    const elapsed = event.timeStamp-drag.last
+    if (single.matches && elapsed > 0) {
+      const weight = Math.min(1,elapsed/50)
+      drag.velocity += weight*((distance-drag.distance)/elapsed-drag.velocity)
+      drag.last = event.timeStamp
+    }
+    drag.distance = distance
     if (fold) draw(Math.min(1,drag.distance/(fold.width*(fold.back ? 2 : 1))))
   })
   spread.addEventListener('pointerup',event=>{
     if (!drag || event.pointerId!==drag.id) return
-    const {dir,target,distance,start} = drag
+    const {dir,target,distance,start,velocity,last} = drag
     drag = null
     if (!dir) return
-    const commit = distance > pages[index].offsetWidth*.3 || (distance>60 && event.timeStamp-start<300)
+    const width = fold ? fold.width : pages[index].offsetWidth
+    // 松手前停顿时只看距离，快速往回收则取消翻页。
+    const speed = event.timeStamp-last < 90 ? velocity : 0
+    const commit = single.matches
+      ? speed > -.45 && (distance > width*.3 || (distance > 32 && speed > .45))
+      : distance > width*.3 || (distance>60 && event.timeStamp-start<300)
     if (fold) settle(commit)
     else if (commit) turn(target)
   })

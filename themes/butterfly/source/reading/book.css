@@ -233,15 +233,24 @@
   min-height:var(--cover-height);padding-right:35%;
 }
 .entry-no {font:italic 15px/1.7 Georgia,serif;color:var(--card-meta)}
-.entry-heading {display:flex;align-items:last baseline;gap:8px}
-.book .entry-title {flex:1;min-width:0;overflow:clip;font:normal 17px/1.45 var(--song);text-wrap:balance;transition:color .2s}
-/* 点线接在末行文字后面，其余部分由标题栏裁掉。 */
+.entry-heading {display:block;position:relative}
+.book .entry-title {
+  --stop:calc(100% - 2.8em);
+  --last:calc(100% - 1.4em);
+  display:block;overflow:clip;font:normal clamp(15px,3.05cqi,16px)/1.45 var(--song);
+  text-align:justify;text-wrap:pretty;transition:color .2s;
+  clip-path:polygon(0 0,100% 0,100% var(--last),var(--stop) var(--last),var(--stop) 100%,0 100%);
+}
+@container (max-width:450px) {
+  .book .entry-title {text-align:start}
+}
+/* 不换行空格让点线跟住最后一个字，只有末行给日期留位。 */
 .entry-title::after {
-  content:"";display:inline-block;width:100%;margin:0 -100% .08em .55em;
+  content:"\00a0";line-height:0;padding-right:100%;margin:0 calc(3.35em - 100%) 0 .45em;vertical-align:.32em;
   border-bottom:2px dotted var(--glass-line);
 }
 .entry:hover .entry-title,.entry:focus-visible .entry-title {color:var(--accent)}
-.entry time {font:14px/1.5 Georgia,serif;color:var(--card-meta);font-variant-numeric:tabular-nums}
+.entry time {position:absolute;bottom:.11em;right:0;font:14px/1.5 Georgia,serif;color:var(--card-meta);font-variant-numeric:tabular-nums}
 .entry .excerpt {display:block;margin-top:4px;color:var(--card-meta);font:14px/1.5 var(--song);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* 封面中心放在右侧，文字末端到主体之间逐渐显出原图。 */
 .book .miniature {
@@ -262,7 +271,6 @@
 @media(max-width:1000px) {
   #content-inner.book {--outer:22px}
   .book .entry {padding-right:9px;gap:5px}
-  .book .entry-title {font-size:16px}
   .entry .excerpt,.entry time {font-size:13px}
   .book .entries {padding-right:19px}
   .book .page-heading {font-size:28px;margin-right:20px}
@@ -274,7 +282,17 @@
   .book .spread {grid-template-columns:minmax(0,1fr);padding:5px 5px 12px}
   .book .spread::before {display:none}
   .book .jacket,.book .paper {grid-area:1/1;border-radius:3px;padding:24px 18px 12px}
-  .book .spread > section {transform-origin:left center}
+  /* 折起的纸背在裁切线内，阴影落在下一页。反向滑动时整条翻转。 */
+  .book .spread.is-turning::after {
+    content:"";position:absolute;pointer-events:none;z-index:2;
+    top:5px;bottom:12px;left:5px;width:96px;margin-left:-64px;
+    transform-origin:64px center;
+    transform:translateX(var(--edge-x)) scaleX(var(--roll));
+    background:
+      linear-gradient(90deg,transparent,#32190840 11px,#6b442536 12px,transparent 28px,
+        #fff9dd55 42px,#835e3926 57px,#41261070 64px,#32190842 65px,transparent),
+      linear-gradient(90deg,transparent 12px,var(--leaf) 12px 64px,transparent 64px);
+  }
   .book .spread:has(> section:target) > section:not(:target),.book #recent-posts:not(:target) {visibility:hidden}
   .book .spread > section:target:is(#book-friends,#book-news) {visibility:visible}
   .book .spread:has(.book-topics :target) > #book-info {visibility:hidden}
@@ -297,7 +315,6 @@
   .book .avatar-img {width:62px;height:62px}
 }
 @media(max-width:480px) {
-  .book .entry-title {font-size:15px}
   .entry-no {font-size:14px}
   .book .site-data a {gap:4px}
   .book .colophon {display:block}
