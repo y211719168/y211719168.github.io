@@ -15,7 +15,11 @@ hexo.extend.filter.register('before_generate', () => {
   theme.cover.default_cover = site.postCover
   const sub = site.subtitles.split('\n').map(line => line.trim()).filter(Boolean)
   Object.assign(theme.subtitle, { enable: sub.length > 0, source: false, sub })
-  theme.menu = Object.fromEntries(site.menu.map(item => [item.name, item.link + ' || ' + item.icon]))
+  const indexes = new Map([['/' + hexo.config.tag_dir, '/#book-tags'], ['/' + hexo.config.category_dir, '/#book-categories']])
+  theme.menu = Object.fromEntries(site.menu.map(item => {
+    const link = indexes.get(item.link.replace(/\/$/, '')) || item.link
+    return [item.name, link + ' || ' + item.icon]
+  }))
   theme.social = Object.fromEntries(site.socials.map(item => [item.icon, item.link + ' || ' + item.name]))
   const follow = site.socials.find(item => item.icon.includes('fa-bilibili'))
   const button = theme.aside.card_author.button

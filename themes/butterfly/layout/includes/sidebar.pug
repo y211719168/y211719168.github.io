@@ -8,10 +8,10 @@ if theme.menu
         a(href=`${url_for(config.archive_dir)}/`)
           .headline= _p('aside.articles')
           .length-num= site.posts.length
-        a(href=`${url_for(config.tag_dir)}/`)
+        a(href=url_for('/') + '#book-tags')
           .headline= _p('aside.tags')
           .length-num= site.tags.length
-        a(href=`${url_for(config.category_dir)}/`)
+        a(href=url_for('/') + '#book-categories')
           .headline= _p('aside.categories')
           .length-num= site.categories.length
 

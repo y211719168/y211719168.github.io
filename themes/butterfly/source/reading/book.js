@@ -25,7 +25,8 @@
   const pages = [...spread.children]
   const single = matchMedia('(max-width:800px)')
   const reduced = matchMedia('(prefers-reduced-motion:reduce)')
-  const current = () => Math.max(0, pages.findIndex(page => '#' + page.id === location.hash))
+  const pageFor = hash => pages.findIndex(page => page.contains(document.getElementById(hash.slice(1))))
+  const current = () => Math.max(0, pageFor(location.hash))
   let index = current()
   let drag, fold, frame
 
@@ -101,7 +102,7 @@
   }
 
   // 最后一帧同时切换锚点、移除临时样式，避免旧页在新页上闪回。
-  function settle(commit, automatic=false) {
+  function settle(commit, automatic=false, hash) {
     const {p, target} = fold
     const end = commit ? 1 : 0
     const duration = (single.matches ? 420 : 680) * Math.abs(end-p)
@@ -114,7 +115,7 @@
         frame = requestAnimationFrame(tick)
       } else {
         clear()
-        if (commit) location.hash = pages[target].id
+        if (commit) location.hash = hash || pages[target].id
       }
     }
     tick(start)
@@ -126,33 +127,49 @@
     if (dir < 0 && index >= 2) return 1
     return -1
   }
-  function turn(target) {
+  function turn(target, hash) {
     if (!pages[target] || fold || target === index) return
     if (reduced.matches) {
-      location.hash = pages[target].id
+      location.hash = hash || pages[target].id
       return
     }
     begin(target)
-    settle(true,true)
+    settle(true,true,hash)
   }
   function changePage() {
     clear()
     index = current()
     loadFriends(index)
-    if (pages[index].matches(':target')) pages[index].focus({preventScroll:true})
+    const heading = spread.querySelector('.book-topics :target')
+    if (heading) {
+      pages[index].scrollIntoView({block:'center',behavior:'instant'})
+      heading.scrollIntoView({block:'nearest',behavior:'instant'})
+      heading.focus({preventScroll:true})
+    } else if (pages[index].matches(':target')) pages[index].focus({preventScroll:true})
     sync()
   }
   window.addEventListener('hashchange',changePage)
   window.addEventListener('resize',()=>{clear();loadFriends(index)})
   window.addEventListener('blur',clear)
   reduced.addEventListener('change',clear)
+  if (spread.querySelector('.book-topics :target')) window.addEventListener('load',changePage,{once:true})
   loadFriends(index)
 
   spread.addEventListener('click',event=>{
-    const link = event.target.closest('.turn,.site-shortcut')
+    const link = event.target.closest('.turn,.site-shortcut,.site-data a[href^="#book-"],.topic-links a')
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
     event.preventDefault()
-    turn(pages.findIndex(page=>'#'+page.id===link.hash))
+    if (link.closest('.topic-links')) {
+      const expand = link.getAttribute('aria-expanded') !== 'true'
+      for (const item of spread.querySelectorAll('.topic-links a')) {
+        const active = expand && item === link
+        item.setAttribute('aria-expanded',String(active))
+        document.getElementById(item.getAttribute('aria-controls')).hidden = !active
+      }
+      if (expand) link.closest('.book-topics').scrollIntoView({block:'nearest'})
+      return
+    }
+    turn(pageFor(link.hash),link.hash)
   })
   spread.addEventListener('keydown',event=>{
     if (event.key==='Escape') return clear()
