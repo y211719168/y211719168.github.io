@@ -58,7 +58,7 @@ case source
           })
           .catch(err => {
             console.error('Failed to get the Hitokoto API:', err)
-            typedJSFn.processSubtitle(!{JSON.stringify(subContent)})
+            typedJSFn.processSubtitle(null)
           })
       }
       typedJSFn.run(subtitleType)

@@ -171,7 +171,8 @@
 .book .friend-note {display:block;font:15px/1.75 var(--song);color:var(--card-meta);margin-top:5px}
 .book .outbound {font:18px Georgia,serif;color:var(--tone)}
 .book .friend:hover .friend-name {color:var(--accent)}
-.book .introduction {margin:0 0 clamp(22px,4vh,42px)}
+.book .introduction {margin:0 0 clamp(22px,4vh,42px);overflow-wrap:anywhere}
+.book .introduction img {max-width:100%;height:auto}
 .book .introduction .site-title {white-space:nowrap}
 .book .webinfo-item {display:flex;align-items:baseline;gap:14px;padding:6px 0;font:16px/1.75 var(--song)}
 .book .webinfo-item::before {content:"";order:1;flex:1;border-bottom:2px dotted var(--glass-line)}

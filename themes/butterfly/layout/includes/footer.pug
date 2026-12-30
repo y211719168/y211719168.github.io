@@ -1,6 +1,6 @@
 #footer-wrap
   if theme.footer.custom_text
-    .footer_custom_text!= theme.footer.custom_text
+    .footer_custom_text= theme.footer.custom_text
   if theme.footer.owner.enable
     - const currentYear = new Date().getFullYear()
     - const sinceYear = String(theme.footer.owner.since || currentYear).slice(0,4)
@@ -11,5 +11,6 @@
       span Powered by #[a(href='https://hexo.io' title='Hexo ' + v.hexo) Hexo]
       span= ' · '
       span Based on #[a(href='https://github.com/jerryc127/hexo-theme-butterfly' title='Butterfly ' + v.theme) Butterfly]
-      span.credit-dot= ' · '
-      span.credit= 'Customized by ' + config.author
+      if theme.studio.credit
+        span.credit-dot= ' · '
+        span.credit= theme.studio.credit

@@ -3,7 +3,21 @@
     - let { content, random, flink_url } = page
     - let pageContent = content
 
-    if flink_url || random
+    if theme.studio && !flink_url
+      each group in theme.studio.friends
+        h2= group.class_name
+        if group.class_desc
+          .flink-desc= group.class_desc
+        .flink-list
+          each friend in group.link_list
+            .flink-list-item
+              a(href=url_for(friend.link) title=friend.name target='_blank' rel='noopener noreferrer')
+                .flink-item-icon
+                  img.no-lightbox(src=url_for(friend.avatar || theme.error_img.flink) alt=friend.name referrerpolicy='no-referrer')
+                .flink-item-name= friend.name
+                .flink-item-desc(title=friend.descr)= friend.descr
+
+    else if flink_url || random
       - const linkData = flink_url ? false : site.data.link || false
       script.
         (()=>{
