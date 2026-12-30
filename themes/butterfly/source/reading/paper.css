@@ -112,6 +112,12 @@ body:not(.read-mode) #content-inner.folio #post #article-container > p {
   margin:0 0 .7em;text-indent:2em;
 }
 body.read-mode #post #article-container > p {text-indent:2em}
+body:not(.read-mode) #content-inner.folio #post #article-container > p.line-indent-paragraph {text-indent:0}
+body.read-mode #post #article-container > p.line-indent-paragraph {text-indent:0}
+body:not(.read-mode) #content-inner.folio #post #article-container > p.line-indent-paragraph > .line-indent-mark,
+body.read-mode #post #article-container > p.line-indent-paragraph > .line-indent-mark {
+  display:inline-block;width:2em;
+}
 body:not(.read-mode) #content-inner.folio #post #article-container h2 {
   margin:1.95em 0 1em;
   padding:0;

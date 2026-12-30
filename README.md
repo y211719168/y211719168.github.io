@@ -28,6 +28,8 @@ Git 默认忽略 `source/_drafts/`，请单独备份。只在准备公开时将�
 
 文章标题和日期放在横幅左下角，点击可查看完整封面。默认封面的缩略图是 `source/img/cover.webp`，原图是 `source/img/cover-full.png`。新文章可在文首设置 `cover`。正文的二级标题（`##`）会出现在本篇目录中。拖动进度条跳转，点 Aa 设置字号、行距和纸张。阅读位置与偏好保存在当前浏览器。
 
+正文按 Markdown 段落首行缩进两格；同一段落里用单个换行分开的每一行也会缩进，自动折行不再重复缩进。行首已有 `&emsp;` 等手写缩进时不会重复叠加。标题、引用、列表、表格和代码块保持原有排版。
+
 模板位于 [Butterfly 布局目录](themes/butterfly/layout)，[全站配色与落款](themes/butterfly/layout/includes/head/glass.css) 和 [文集样式与交互](themes/butterfly/source/reading) 分开维护。页脚标注基于 Butterfly 定制，年份随构建更新。
 
 ## 发布到 GitHub Pages
