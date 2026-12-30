@@ -3,13 +3,16 @@
   "title": "妖居小憇",
   "author": "Ye1f",
   "signature": "随性而不随意。",
-  "announcement": "早安午安晚安",
+  "announcement": "「假如再也见不到你，祝你早安，午安，晚安」",
   "avatar": "/img/avatar.webp",
   "homeCover": "/img/header.webp",
   "postCover": "/img/cover.webp",
   "subtitles": "莲瓣入水而不苦根茎\n勿执着",
-  "about": "",
+  "about": "一般路过游戏爱好者\n努力成为一名合格的游戏策划中",
   "friendHeading": "星夜中的闪烁们",
+  "since": "2025/3/21",
+  "footerNote": "且听风吟。",
+  "credit": "Customized by Ye1f",
   "friends": [
     {
       "name": "Lynn的小站",
@@ -33,43 +36,40 @@
   "socials": [
     {
       "name": "Github",
-      "icon": "fab fa-github",
-      "link": "https://github.com/y211719168/"
+      "link": "https://github.com/y211719168/",
+      "icon": "fab fa-github"
     },
     {
       "name": "Email",
-      "icon": "fas fa-envelope",
-      "link": "mailto:y2086519059@outlook.com"
+      "link": "mailto:y2086519059@outlook.com",
+      "icon": "fas fa-envelope"
     },
     {
       "name": "Bilibili",
-      "icon": "fa-brands fa-bilibili",
-      "link": "https://space.bilibili.com/291873078"
+      "link": "https://space.bilibili.com/291873078",
+      "icon": "fa-brands fa-bilibili"
     },
     {
       "name": "RSS",
-      "icon": "fas fa-rss",
-      "link": "/atom.xml"
+      "link": "/atom.xml",
+      "icon": "fas fa-rss"
     }
   ],
   "menu": [
     {
       "name": "首页",
-      "icon": "fas fa-home",
-      "link": "/"
+      "link": "/",
+      "icon": "fas fa-home"
     },
     {
       "name": "标签",
-      "icon": "fas fa-tags",
-      "link": "/tags/"
+      "link": "/tags/",
+      "icon": "fas fa-tags"
     },
     {
       "name": "亲友",
-      "icon": "fas fa-link",
-      "link": "/link/"
+      "link": "/link/",
+      "icon": "fas fa-link"
     }
-  ],
-  "since": "2025/3/21",
-  "footerNote": "且听风吟。",
-  "credit": "Customized by Ye1f"
+  ]
 }
