@@ -225,17 +225,22 @@
 .book .entry {
   position:relative;isolation:isolate;overflow:hidden;border-radius:4px;
   display:grid;grid-template-columns:1.35em minmax(0,1fr);align-content:center;gap:10px;
-  margin-bottom:18px;padding:16px 14px;color:var(--font-color);
+  margin-bottom:18px;padding:16px 14px 16px 0;color:var(--font-color);
 }
 .book .entry:has(.miniature) {
   min-height:clamp(126px,16svh,164px);padding-right:35%;
 }
 .entry-no {font:italic 15px/1.8 Georgia,serif;color:var(--card-meta)}
-.book .entry-title {display:block;font:normal 17px/1.6 var(--song);text-wrap:balance;transition:color .2s}
+.entry-heading {display:flex;align-items:last baseline;gap:8px}
+.book .entry-title {flex:1;min-width:0;overflow:clip;font:normal 17px/1.6 var(--song);text-wrap:balance;transition:color .2s}
+/* 点线接在末行文字后面，其余部分由标题栏裁掉。 */
+.entry-title::after {
+  content:"";display:inline-block;width:100%;margin:0 -100% .08em .55em;
+  border-bottom:2px dotted var(--glass-line);
+}
 .entry:hover .entry-title,.entry:focus-visible .entry-title {color:var(--accent)}
-.entry-meta {display:flex;align-items:baseline;margin-top:9px;color:var(--card-meta);font:14px/1.5 var(--song)}
-.entry time {font:italic 14px Georgia,serif}
-.entry .excerpt {margin-left:10px;border-left:1px solid var(--glass-line);padding-left:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.entry time {font:14px/1.5 Georgia,serif;color:var(--card-meta);font-variant-numeric:tabular-nums}
+.entry .excerpt {display:block;margin-top:6px;color:var(--card-meta);font:14px/1.6 var(--song);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* 封面中心放在右侧，文字末端到主体之间逐渐显出原图。 */
 .book .miniature {
   position:absolute;inset:0 -31% 0 31%;z-index:-1;pointer-events:none;
@@ -253,9 +258,9 @@
 }
 @media(max-width:1000px) {
   #content-inner.book {--outer:22px}
-  .book .entry {padding:13px 9px;gap:5px}
+  .book .entry {padding:13px 9px 13px 0;gap:5px}
   .book .entry-title {font-size:16px}
-  .entry-meta,.entry time {font-size:13px}
+  .entry .excerpt,.entry time {font-size:13px}
   .book .entries {padding-right:19px}
   .book .page-heading {font-size:28px;margin-right:20px}
   .book .colophon {column-gap:16px}
