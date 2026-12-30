@@ -1,3 +1,9 @@
+[data-theme=light] #web_bg::after {
+  background:linear-gradient(149deg,#e1c8b4b3,#eed7b8d1 53%,#fff4deb3);
+}
+[data-theme=dark] #web_bg::after {
+  content:"";position:absolute;inset:0;background:#24191070;
+}
 #content-inner #recent-posts {scroll-margin-top:70px}
 #content-inner.folio {animation:none;overflow-anchor:none}
 #page-header.post-bg::before {background:#25191378}

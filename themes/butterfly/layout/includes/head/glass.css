@@ -238,6 +238,10 @@ body:not(.read-mode) #content-inner #post .post-meta__tags:hover {
   #post-comment .comment-wrap { padding-right: 20px; }
 }
 /* 暖色纸张与站点配色 */
+[data-theme="light"] #web_bg::after {
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(155deg,#d7b2a03d,#f3d2b493 53%,#ffe7c5b8),linear-gradient(183deg,#362e4f45,transparent 60%);
+}
 body:not(.read-mode) #content-inner {
   --song: Georgia,"Noto Serif SC","Songti SC",SimSun,serif;
   --font-color:#3b312c;
