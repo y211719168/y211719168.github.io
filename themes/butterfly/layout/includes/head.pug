@@ -71,7 +71,7 @@ style
 if book || folio
   link(rel='stylesheet' href=url_for('/reading/paper.css'))
 if book
-  link(rel='stylesheet' href=url_for('/reading/book.css'))
+  link(rel='stylesheet' href=url_for('/reading/book.css?v=2'))
 
 if (theme.snackbar && theme.snackbar.enable)
   link(rel='stylesheet', href=url_for(theme.asset.snackbar_css) media="print" onload="this.media='all'")

@@ -2,7 +2,7 @@ extends includes/layout.pug
 
 block content
   section.spread(aria-label='私人文集')
-    section.jacket#book-info(aria-label='作者与站点信息')
+    section.jacket#book-info(aria-label='作者与站点信息' tabindex='-1')
       .profile
         .avatar-img
           img(src=url_for(theme.avatar.img) alt=config.author)
@@ -23,30 +23,10 @@ block content
         details(name='site')
           summary 归档
           != list_archives({type:'monthly', format:'MMMM YYYY', class:'card-archive', show_count:true})
-        details(name='site')
-          summary 网站信息
-          .webinfo
-            if theme.footer.owner.since
-              .webinfo-item
-                span 建站日期
-                time= String(theme.footer.owner.since).replace(/\//g,'.')
-            .webinfo-item
-              span 文章数目
-              span= site.posts.length
-            if theme.busuanzi.site_uv
-              .webinfo-item
-                span 本站访客数
-                span#busuanzi_value_site_uv —
-            if theme.busuanzi.site_pv
-              .webinfo-item
-                span 本站总浏览量
-                span#busuanzi_value_site_pv —
-            .webinfo-item
-              span 最后更新时间
-              span#last-push-date(data-lastPushDate=date_xml(Date.now()))= date(Date.now())
-      a.turn(href='#recent-posts') 查看目录 →
-    section.paper#recent-posts(aria-labelledby='index-title')
-      h2#index-title 目录
+        a.site-shortcut(href='#book-news') 站点消息
+      a.turn.mobile-turn(href='#recent-posts') 查看目录 →
+    section.paper#recent-posts(aria-labelledby='index-title' tabindex='-1')
+      h2.page-heading#index-title 目录
       .index-body
         .entries#article-list(role='region' aria-label='文章列表' tabindex='0')
           - let lastYear
@@ -66,4 +46,66 @@ block content
                 span.miniature
                   img(src=url_for(article.cover) alt='' loading='lazy')
         input.index-scroll(type='range' value='0' min='0' aria-label='滚动文章目录' aria-controls='article-list' hidden)
-      a.turn(href='#book-info') ← 作者与站点
+      .page-turns
+        a.turn.mobile-turn(href='#book-info') ← 作者
+        a.turn.next-leaf(href='#book-friends')
+          | 友链
+          span.wide-label 与站点消息
+          |  →
+    section.jacket#book-friends(aria-labelledby='friends-title' tabindex='-1')
+      h2.page-heading#friends-title 友链
+      .leaf-content
+        each group in site.data.link || []
+          if group.class_desc
+            h3= group.class_desc
+          each friend in group.link_list
+            a.friend(href=url_for(friend.link) target='_blank' rel='noopener noreferrer')
+              span.friend-mark(aria-hidden='true')
+                = friend.name.slice(0,1)
+                if friend.avatar
+                  img(data-src=url_for(friend.avatar) alt='' referrerpolicy='no-referrer')
+              span
+                span.friend-name= friend.name
+                span.friend-note= friend.descr
+              span.outbound(aria-hidden='true') ↗
+      .page-turns
+        a.turn(href='#recent-posts') ← 文集目录
+        a.turn.mobile-turn(href='#book-news') 站点消息 →
+    section.paper#book-news(aria-labelledby='news-title' tabindex='-1')
+      h2.page-heading#news-title 站点消息
+      .leaf-content
+        h3 关于我
+        p.introduction
+          | 你好，我是 #{config.author}。这里是我的个人博客#[span.site-title 「#{config.title}」]。
+          br
+          = theme.aside.card_author.description || config.description
+        h3 站点信息
+        .webinfo
+          if theme.footer.owner.since
+            .webinfo-item
+              span 建站日期
+              time= String(theme.footer.owner.since).replace(/\//g,'.')
+          .webinfo-item
+            span 收录文章
+            a(href=url_for(config.archive_dir + '/'))= site.posts.length + ' 篇'
+          .webinfo-item
+            span 最后更新
+            time#last-push-date(data-lastPushDate=date_xml(Date.now()))= date(Date.now())
+          if theme.busuanzi.site_uv
+            .webinfo-item
+              span 本站访客
+              span#busuanzi_value_site_uv —
+          if theme.busuanzi.site_pv
+            .webinfo-item
+              span 总浏览量
+              span#busuanzi_value_site_pv —
+        .contact-links
+          each value, icon in theme.social || {}
+            - const href = value.split('||')[0].trim()
+            if href.startsWith('mailto:')
+              a(href=href) 写信给我
+            else if icon.includes('fa-rss')
+              a(href=url_for(href)) 订阅 RSS
+      .page-turns
+        a.turn.mobile-turn(href='#book-friends') ← 友链
+        a.turn.mobile-turn(href='#recent-posts') 返回目录 ↶
