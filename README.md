@@ -40,6 +40,8 @@ Git 默认忽略 `source/_drafts/`，请单独备份。只在准备公开时将�
 
 正文按 Markdown 段落首行缩进两格；同一段落里用单个换行分开的每一行也会缩进，自动折行不再重复缩进。行首已有 `&emsp;` 等手写缩进时不会重复叠加。标题、引用、列表、表格和代码块保持原有排版。
 
+文章中的引用块（`>`）保留左侧竖线，底色跟随纸张配色变化。默认米色纸张上显示浅暖棕色。
+
 模板位于 [Butterfly 布局目录](themes/butterfly/layout)，[全站配色与落款](themes/butterfly/layout/includes/head/glass.css) 和 [文集样式与交互](themes/butterfly/source/reading) 分开维护。页脚标注基于 Butterfly 定制，年份随构建更新。
 
 ## 发布到 GitHub Pages

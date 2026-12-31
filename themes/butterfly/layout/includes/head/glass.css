@@ -80,7 +80,8 @@ body:not(.read-mode) #content-inner #post #article-container blockquote {
   border: 0;
   border-left: 3px solid var(--reading-accent);
   border-radius: 0 12px 12px 0;
-  background: var(--glass-inset);
+  background: var(--blockquote-bg);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
   color: var(--font-color);
 }
 body:not(.read-mode) #content-inner #post #article-container blockquote > :last-child { margin-bottom: 0; }
